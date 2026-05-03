@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCH | Мастер по бровям</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,200;0,300;1,200;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f7f3ee;
+            --surface: #ffffff;
+            --dark: #1c1612;
+            --brown: #7a5c3e;
+            --brown-light: #a07850;
+            --brown-dim: rgba(122,92,62,0.12);
+            --text: #1c1612;
+            --muted: #8a7a6a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 70px;
+            background: rgba(247,243,238,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(122,92,62,0.1);
+        }
+        .logo {
+            font-family: 'Fraunces', serif;
+            font-size: 28px;
+            font-style: italic;
+            font-weight: 200;
+            letter-spacing: 6px;
+            color: var(--brown);
+        }
+        .nav-links { display: flex; gap: 45px; align-items: center; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 13px;
+            letter-spacing: 1px;
+            font-weight: 400;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+        .nav-links a:hover { opacity: 1; }
+        .btn-nav {
+            background: var(--brown) !important;
+            color: white !important;
+            opacity: 1 !important;
+            padding: 10px 28px !important;
+            border-radius: 50px;
+            font-weight: 500 !important;
+        }
+        .btn-nav:hover { background: var(--brown-light) !important; }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 5fr 4fr;
+        }
+        .hero-content {
+            padding: 160px 80px 80px 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--brown-dim);
+            color: var(--brown);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-bottom: 40px;
+            width: fit-content;
+        }
+        .hero-badge::before { content: '✦'; }
+        .hero h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 96px;
+            font-weight: 200;
+            line-height: 0.95;
+            margin-bottom: 35px;
+            color: var(--dark);
+        }
+        .hero h1 em {
+            font-style: italic;
+            color: var(--brown);
+        }
+        .hero-desc {
+            font-size: 17px;
+            line-height: 1.8;
+            color: var(--muted);
+            max-width: 460px;
+            margin-bottom: 50px;
+        }
+        .hero-actions { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+        .btn-brown {
+            background: var(--brown);
+            color: white;
+            text-decoration: none;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .btn-brown:hover { background: var(--brown-light); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(122,92,62,0.25); }
+        .scroll-hint {
+            color: var(--muted);
+            font-size: 13px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: color 0.3s;
+        }
+        .scroll-hint:hover { color: var(--brown); }
+        .hero-image {
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-image-inner {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #e8ddd0, #d4c4b0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b8a898;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+        .hero-stat-card {
+            position: absolute;
+            bottom: 50px;
+            left: -40px;
+            background: white;
+            padding: 25px 35px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+            border-radius: 16px;
+            z-index: 5;
+        }
+        .stat-big {
+            font-family: 'Fraunces', serif;
+            font-size: 52px;
+            font-weight: 200;
+            color: var(--brown);
+            line-height: 1;
+        }
+        .stat-small { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+
+        /* APPROACH */
+        .approach { padding: 100px 70px; }
+        .approach-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+        .approach-card {
+            padding: 45px 40px;
+            background: white;
+            border-radius: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .approach-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.06); }
+        .approach-icon {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        .approach-title { font-size: 20px; font-weight: 500; margin-bottom: 12px; }
+        .approach-desc { font-size: 14px; line-height: 1.8; color: var(--muted); }
+
+        /* SERVICES */
+        .services { padding: 0 70px 100px; }
+        .services-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: end;
+            margin-bottom: 60px;
+        }
+        .section-eyebrow {
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--brown);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        .section-h {
+            font-family: 'Fraunces', serif;
+            font-size: 52px;
+            font-weight: 200;
+            line-height: 1.1;
+        }
+        .section-h em { font-style: italic; color: var(--brown); }
+        .section-p { font-size: 15px; line-height: 1.8; color: var(--muted); }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            transition: all 0.3s;
+        }
+        .service-card:hover { box-shadow: 0 15px 40px rgba(0,0,0,0.07); transform: translateY(-3px); }
+        .service-card.featured {
+            background: var(--brown);
+            color: white;
+            grid-column: 1 / -1;
+        }
+        .service-info {}
+        .service-name { font-size: 20px; font-weight: 500; margin-bottom: 8px; }
+        .service-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+        .service-card.featured .service-desc { color: rgba(255,255,255,0.7); }
+        .service-price {
+            font-family: 'Fraunces', serif;
+            font-size: 42px;
+            font-weight: 200;
+            color: var(--brown);
+            white-space: nowrap;
+            line-height: 1;
+        }
+        .service-card.featured .service-price { color: white; }
+
+        /* GALLERY */
+        .gallery { padding: 0 70px 100px; }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: 250px 300px;
+            gap: 15px;
+            margin-top: 60px;
+        }
+        .gallery-item {
+            border-radius: 16px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #e8ddd0, #d4c4b0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b8a898;
+            font-size: 12px;
+            letter-spacing: 2px;
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover { transform: scale(0.98); }
+        .gallery-item:nth-child(1) { grid-column: span 2; }
+        .gallery-item:nth-child(4) { grid-column: span 2; }
+
+        /* ABOUT */
+        .about {
+            margin: 0 70px 100px;
+            background: var(--dark);
+            color: white;
+            border-radius: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 500px;
+            overflow: hidden;
+        }
+        .about-content { padding: 80px 70px; display: flex; flex-direction: column; justify-content: center; }
+        .about-eyebrow { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--brown-light); margin-bottom: 20px; }
+        .about-content h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 52px;
+            font-weight: 200;
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+        .about-content h2 em { font-style: italic; color: #c9a880; }
+        .about-content p { font-size: 15px; line-height: 1.9; color: rgba(255,255,255,0.6); margin-bottom: 15px; }
+        .about-certs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+        .cert {
+            border: 1px solid rgba(201,168,128,0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 12px;
+            color: #c9a880;
+            letter-spacing: 1px;
+        }
+        .about-img {
+            background: linear-gradient(135deg, #2a2018, #3a3020);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #444;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 70px 40px;
+        }
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+        .footer-logo {
+            font-family: 'Fraunces', serif;
+            font-size: 44px;
+            font-style: italic;
+            font-weight: 200;
+            color: #c9a880;
+            letter-spacing: 6px;
+            margin-bottom: 20px;
+        }
+        .footer-desc { font-size: 14px; color: rgba(255,255,255,0.4); line-height: 1.8; max-width: 280px; }
+        .footer-col h5 {
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--brown-light);
+            margin-bottom: 25px;
+        }
+        .footer-col a, .footer-col p {
+            display: block;
+            text-decoration: none;
+            color: rgba(255,255,255,0.45);
+            font-size: 14px;
+            margin-bottom: 12px;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: #c9a880; }
+        .btn-footer {
+            display: inline-block;
+            margin-top: 30px;
+            background: var(--brown);
+            color: white;
+            text-decoration: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .btn-footer:hover { background: var(--brown-light); }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: rgba(255,255,255,0.25);
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 20px 25px; }
+            .nav-links { display: none; }
+            .hero { grid-template-columns: 1fr; }
+            .hero-content { padding: 120px 25px 60px; }
+            .hero h1 { font-size: 60px; }
+            .hero-image { height: 300px; position: relative; }
+            .approach, .services, .gallery { padding: 60px 25px; }
+            .approach-grid { grid-template-columns: 1fr; }
+            .services-header { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: 1fr; }
+            .service-card.featured { grid-column: 1; }
+            .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+            .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-column: span 1; }
+            .about { margin: 0 25px 60px; grid-template-columns: 1fr; }
+            .about-content { padding: 50px 30px; }
+            .about-img { height: 250px; }
+            footer { padding: 60px 25px 30px; }
+            .footer-top { grid-template-columns: 1fr; gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">Arch</div>
+    <div class="nav-links">
+        <a href="#services">Услуги</a>
+        <a href="#gallery">Работы</a>
+        <a href="#about">О мастере</a>
+        <a href="https://wa.me/79991234567" class="btn-nav" target="_blank">Записаться</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">Мастер по бровям · Москва</div>
+        <h1>Брови,<br>которые<br><em>меняют</em><br>всё</h1>
+        <p class="hero-desc">Коррекция и окрашивание бровей под форму лица. Результат который держится до 6 недель. Индивидуальный подбор формы и цвета.</p>
+        <div class="hero-actions">
+            <a href="https://wa.me/79991234567" class="btn-brown" target="_blank">Записаться сейчас</a>
+            <a href="#gallery" class="scroll-hint">Смотреть работы →</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <div class="hero-image-inner">ФОТО МАСТЕРА</div>
+        <div class="hero-stat-card">
+            <div class="stat-big">500+</div>
+            <div class="stat-small">счастливых клиентов</div>
+        </div>
+    </div>
+</section>
+
+<section class="approach">
+    <div class="section-eyebrow">Подход</div>
+    <div class="section-h">Почему выбирают <em>меня</em></div>
+    <div class="approach-grid">
+        <div class="approach-card">
+            <div class="approach-icon">✦</div>
+            <div class="approach-title">Индивидуальный подбор</div>
+            <div class="approach-desc">Анализирую форму лица, тип и цвет волос. Подбираю форму и оттенок именно для вас, а не по шаблону.</div>
+        </div>
+        <div class="approach-card">
+            <div class="approach-icon">◈</div>
+            <div class="approach-title">Безопасные материалы</div>
+            <div class="approach-desc">Работаю только с сертифицированными красителями и хной. Провожу тест на аллергию перед каждой процедурой.</div>
+        </div>
+        <div class="approach-card">
+            <div class="approach-icon">◉</div>
+            <div class="approach-title">Долгий результат</div>
+            <div class="approach-desc">Окрашивание хной держится 4–6 недель на коже и до 3 месяцев на волосах. Приходить нужно редко.</div>
+        </div>
+    </div>
+</section>
+
+<section class="services" id="services">
+    <div class="services-header">
+        <div>
+            <div class="section-eyebrow">Прайс</div>
+            <div class="section-h">Услуги<br>и <em>цены</em></div>
+        </div>
+        <div class="section-p">Все процедуры включают консультацию и подбор формы. Записывайтесь в WhatsApp или Telegram.</div>
+    </div>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-info">
+                <div class="service-name">Коррекция формы</div>
+                <div class="service-desc">Выщипывание, воск или нить · 30 мин</div>
+            </div>
+            <div class="service-price">800 ₽</div>
+        </div>
+        <div class="service-card">
+            <div class="service-info">
+                <div class="service-name">Окрашивание краской</div>
+                <div class="service-desc">Стойкое окрашивание · 45 мин</div>
+            </div>
+            <div class="service-price">1200 ₽</div>
+        </div>
+        <div class="service-card">
+            <div class="service-info">
+                <div class="service-name">Окрашивание хной</div>
+                <div class="service-desc">Биотатуаж, держится 4–6 недель · 60 мин</div>
+            </div>
+            <div class="service-price">1500 ₽</div>
+        </div>
+        <div class="service-card">
+            <div class="service-info">
+                <div class="service-name">Ламинирование бровей</div>
+                <div class="service-desc">Укладка + питание · 60 мин</div>
+            </div>
+            <div class="service-price">1800 ₽</div>
+        </div>
+        <div class="service-card featured">
+            <div class="service-info">
+                <div class="service-name">Комплекс «Всё включено»</div>
+                <div class="service-desc">Коррекция + окрашивание хной + укладка. Идеальный результат за одно посещение · 90 мин</div>
+            </div>
+            <div class="service-price">2500 ₽</div>
+        </div>
+    </div>
+</section>
+
+<section class="gallery" id="gallery">
+    <div class="section-eyebrow">Портфолио</div>
+    <div class="section-h">Мои <em>работы</em></div>
+    <div class="gallery-grid">
+        <div class="gallery-item">ФОТО РАБОТЫ</div>
+        <div class="gallery-item">ФОТО РАБОТЫ</div>
+        <div class="gallery-item">ФОТО РАБОТЫ</div>
+        <div class="gallery-item">ФОТО РАБОТЫ</div>
+        <div class="gallery-item">ФОТО РАБОТЫ</div>
+        <div class="gallery-item">ФОТО РАБОТЫ</div>
+    </div>
+</section>
+
+<div class="about" id="about">
+    <div class="about-content">
+        <div class="about-eyebrow">О мастере</div>
+        <h2>Привет,<br>я <em>Мария</em></h2>
+        <p>Мастер по оформлению бровей с опытом 5 лет. Прошла обучение у ведущих специалистов России и Европы.</p>
+        <p>Для меня важен не только результат, но и ваш комфорт. Каждая процедура — это маленький ритуал красоты.</p>
+        <div class="about-certs">
+            <span class="cert">Сертификат IBPA</span>
+            <span class="cert">Обучение в Милане</span>
+            <span class="cert">Стерильность</span>
+        </div>
+    </div>
+    <div class="about-img">ФОТО МАСТЕРА</div>
+</div>
+
+<footer id="contact">
+    <div class="footer-top">
+        <div>
+            <div class="footer-logo">Arch</div>
+            <div class="footer-desc">Мастер по бровям в Москве. Запись в WhatsApp или Telegram — отвечаю быстро.</div>
+            <a href="https://wa.me/79991234567" class="btn-footer" target="_blank">Записаться в WhatsApp</a>
+        </div>
+        <div class="footer-col">
+            <h5>Контакты</h5>
+            <p>📍 Москва</p>
+            <p>📞 +7 (999) 123-45-67</p>
+            <a href="https://t.me/yourtelegram" target="_blank">Telegram</a>
+            <a href="https://instagram.com" target="_blank">Instagram</a>
+        </div>
+        <div class="footer-col">
+            <h5>График</h5>
+            <p>ПН–СБ: 10:00–20:00</p>
+            <p>ВС: 12:00–18:00</p>
+            <p>Запись за 1–2 дня</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2025 Arch · Мастер по бровям</span>
+        <span>Москва</span>
+    </div>
+</footer>
+
+</body>
+</html>
